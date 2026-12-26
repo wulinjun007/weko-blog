@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weko — 把好奇心做成作品 · AI、设计与独立开发笔记</title>
+  <meta name="description" content="Weko 的个人博客与知识库：记录用 AI Agent、极简设计与独立开发，把零散灵感做成产品、工具与长文的过程。">
+  <meta name="theme-color" content="#050609">
+  <link rel="canonical" href="https://wulinjun007.github.io/weko-blog/">
+  <link rel="alternate" type="application/rss+xml" title="Weko — 把好奇心做成作品" href="rss.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Weko">
+  <meta property="og:title" content="Weko — 把好奇心做成作品">
+  <meta property="og:description" content="用 AI Agent、极简设计与独立开发，把零散灵感做成产品、工具与长文的个人知识库。">
+  <meta property="og:url" content="https://wulinjun007.github.io/weko-blog/">
+  <meta property="og:image" content="https://wulinjun007.github.io/weko-blog/assets/img/cover-memory.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306080D'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.5' fill='none' stroke='%237E9BFF' stroke-width='1.6' transform='rotate(-28 16 16)'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23fff'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebSite","name":"Weko","alternateName":"Weko — 把好奇心做成作品","url":"https://wulinjun007.github.io/weko-blog/","description":"用 AI Agent、极简设计与独立开发，把零散灵感做成产品、工具与长文的个人知识库。","inLanguage":"zh-CN","author":{"@type":"Person","name":"Weko","url":"https://github.com/wulinjun007","sameAs":["https://github.com/wulinjun007"]}}
+  </script>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-nav="dark">
+
+  <!-- SVG icon sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow-dn" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-4.2L5.5 20V5.5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+      <symbol id="i-bookmark-fill" viewBox="0 0 24 24"><path d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-4.2L5.5 20V5.5a1 1 0 0 1 1-1Z" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 7.5 12 3.5l4 4M5 13.5v6h14v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.55 5.2 3.8 8.45 9 9-5.2.55-8.45 3.8-9 9-.55-5.2-3.8-8.45-9-9 5.2-.55 8.45-3.8 9-9Z" fill="currentColor"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 1.5a10.5 10.5 0 0 0-3.32 20.46c.52.1.72-.23.72-.5v-1.95c-2.92.64-3.54-1.24-3.54-1.24-.48-1.22-1.17-1.54-1.17-1.54-.95-.65.08-.64.08-.64 1.06.08 1.62 1.09 1.62 1.09.94 1.6 2.46 1.14 3.06.87.1-.68.37-1.14.67-1.4-2.33-.27-4.79-1.17-4.79-5.2 0-1.15.41-2.09 1.09-2.83-.11-.27-.47-1.34.1-2.79 0 0 .88-.28 2.89 1.08a10 10 0 0 1 5.26 0c2-1.36 2.88-1.08 2.88-1.08.58 1.45.22 2.52.11 2.79.68.74 1.09 1.68 1.09 2.83 0 4.04-2.46 4.93-4.8 5.19.38.33.72.97.72 1.96v2.9c0 .28.19.6.73.5A10.5 10.5 0 0 0 12 1.5Z" fill="currentColor"/></symbol>
+      <symbol id="i-rss" viewBox="0 0 24 24"><circle cx="6" cy="18" r="1.8" fill="currentColor"/><path d="M5 11.5a7.5 7.5 0 0 1 7.5 7.5M5 5.5A13.5 13.5 0 0 1 18.5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4.5 7 7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6.5" cy="5.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6.5" cy="18.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.5" cy="8.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 7.7v8.6M17.5 10.7c0 3.2-4 3.3-8.4 4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5.5 3.5 19 11l-6.2 1.6L10 19z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+      <symbol id="i-frame" viewBox="0 0 24 24"><path d="M4 8h16v8H4zM8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+      <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 6V4.5h14V6M12 4.5v15M9 19.5h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+      <symbol id="i-comment" viewBox="0 0 24 24"><path d="M4.5 5.5h15v11h-8l-4.5 3.5v-3.5h-2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3.5 8.5 4.5L12 12.5 3.5 8zM3.5 12 12 16.5 20.5 12M3.5 16 12 20.5 20.5 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="12" cy="12" rx="3.8" ry="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.8 12h16.4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.4-2.9 7.4-7 9.2-4.1-1.8-7-4.8-7-9.2V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4.5 5.5c2.8-.6 5.3.2 7.5 2 2.2-1.8 4.7-2.6 7.5-2v12.8c-2.8-.5-5.3.2-7.5 2-2.2-1.8-4.7-2.5-7.5-2zM12 7.5v12.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="10" y="10" width="4" height="4" rx="1" fill="currentColor"/><path d="M9.5 3.5V7M14.5 3.5V7M9.5 17v3.5M14.5 17v3.5M3.5 9.5H7M3.5 14.5H7M17 9.5h3.5M17 14.5h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress"><span id="scrollBar"></span></div>
+
+  <!-- Left section rail -->
+  <aside class="rail" id="rail" aria-label="页面章节导航">
+    <a href="#top" class="rail-item" data-rail="top"><span class="rail-label">序章</span><i></i></a>
+    <a href="#method" class="rail-item" data-rail="method"><span class="rail-label">方法</span><i></i></a>
+    <a href="#work" class="rail-item" data-rail="work"><span class="rail-label">作品</span><i></i></a>
+    <a href="#tools" class="rail-item" data-rail="tools"><span class="rail-label">工具</span><i></i></a>
+    <a href="#journal" class="rail-item" data-rail="journal"><span class="rail-label">专栏</span><i></i></a>
+    <a href="#about" class="rail-item" data-rail="about"><span class="rail-label">关于</span><i></i></a>
+  </aside>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav" data-theme="dark">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Weko 首页">
+        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="10.8" fill="none" stroke="currentColor" stroke-width="2.1"/>
+          <ellipse cx="16" cy="16" rx="14.2" ry="4.8" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-28 16 16)"/>
+          <circle cx="16" cy="16" r="3.2" fill="currentColor"/>
+          <circle cx="27" cy="10.4" r="1.8" fill="#7E9BFF"/>
+        </svg>
+        <span class="brand-word">weko</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#method"><span>方法</span></a>
+        <a href="#work"><span>作品</span></a>
+        <a href="#tools"><span>工具</span></a>
+        <a href="#journal"><span>专栏</span></a>
+        <a href="#about"><span>关于</span></a>
+      </nav>
+      <div class="nav-actions">
+        <button class="nav-search" id="searchOpen" type="button" aria-label="搜索全站">
+          <svg><use href="#i-search"/></svg>
+          <span>搜索</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <a href="#subscribe" class="nav-cta">订阅更新 <i></i></a>
+        <button class="nav-burger" id="mobileToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <p class="mobile-menu-label">MENU / 导航</p>
+      <nav aria-label="移动端导航">
+        <a href="#method"><span>01</span> 方法 <em>Method</em></a>
+        <a href="#work"><span>02</span> 作品 <em>Selected Work</em></a>
+        <a href="#tools"><span>03</span> 工具 <em>Tools &amp; Systems</em></a>
+        <a href="#journal"><span>04</span> 专栏 <em>Journal</em></a>
+        <a href="#about"><span>05</span> 关于 <em>About &amp; Connect</em></a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <button type="button" id="mobileSearch" class="btn btn-ghost-dark"><svg><use href="#i-search"/></svg> 搜索全站 <kbd>⌘K</kbd></button>
+        <a href="#subscribe" class="btn btn-light">订阅每周信号 <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ============================================================
+         HERO
+    ============================================================ -->
+    <section class="hero" id="top" data-nav="dark">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-aurora" aria-hidden="true"></div>
+      <div class="hero-spot" id="heroSpot" aria-hidden="true"></div>
+      <canvas class="stars-canvas" id="starCanvas" aria-hidden="true"></canvas>
+      <div class="hero-orbit orbit-a" aria-hidden="true"></div>
+      <div class="hero-orbit orbit-b" aria-hidden="true"></div>
+      <span class="hero-cross cross-a" aria-hidden="true">+</span>
+      <span class="hero-cross cross-b" aria-hidden="true">+</span>
+
+      <div class="container hero-inner">
+        <div class="hero-topline">
+          <a href="#journal" class="hero-note">
+            <span class="note-dot"></span>
+            <span>FIELD NOTE 014 — 写在与 AI 协作的第三年</span>
+            <svg><use href="#i-arrow"/></svg>
+          </a>
+          <span class="hero-clock"><span id="heroDate">SHANGHAI</span> · <span id="heroTime">--:--</span></span>
+        </div>
+
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <h1 class="hero-title">
+              <span class="ht-line">把好奇心</span>
+              <span class="ht-line">做成真正的</span>
+              <span class="ht-line">作品<span class="ht-dot" aria-hidden="true"></span></span>
+            </h1>
+            <div class="hero-script" aria-hidden="true">
+              <span>Make curiosity tangible.</span>
+              <svg viewBox="0 0 90 34" fill="none"><path d="M2 4c22 4 38 14 46 26m0 0 2-11m-2 11-10-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+
+          <div class="hero-aside">
+            <p class="hero-lead">
+              你好，我是 Weko。这里记录我用 <strong>AI Agent</strong>、极简设计与独立开发，把零散灵感一步步做成产品、工具和长文的过程。
+            </p>
+            <div class="hero-cta">
+              <a href="#journal" class="btn btn-light btn-lg">
+                阅读最新长文
+                <span class="btn-orb"><svg><use href="#i-arrow"/></svg></span>
+              </a>
+              <a href="#work" class="btn btn-ghost btn-lg">
+                看看做过什么
+                <svg><use href="#i-arrow-dn"/></svg>
+              </a>
+            </div>
+            <div class="hero-meta">
+              <span><i class="meta-dot"></i>12+ 篇深度长文</span>
+              <span><i class="meta-dot"></i>6 个自研工具</span>
+              <span><i class="meta-dot"></i>持续公开构建</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product window mockup -->
+        <div class="hero-stage">
+          <div class="hero-fog" aria-hidden="true"></div>
+          <div class="hero-window" id="heroWindow">
+            <div class="win-bar">
+              <div class="win-left">
+                <span class="traffic"><i></i><i></i><i></i></span>
+                <span class="ws-pill">
+                  <svg class="ws-mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.4" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="10" cy="10" rx="8.6" ry="3" fill="none" stroke="currentColor" stroke-width="1.2" transform="rotate(-28 10 10)"/><circle cx="10" cy="10" r="1.8" fill="currentColor"/></svg>
+                  <span>weko / knowledge-os</span>
+                  <em>⌄</em>
+                </span>
+                <span class="win-icon-pair" aria-hidden="true">
+                  <svg><use href="#i-grid"/></svg>
+                  <svg><use href="#i-layers"/></svg>
+                </span>
+              </div>
+              <div class="win-tabs" id="winTabs" role="tablist" aria-label="工作区视图">
+                <button type="button" class="is-active" data-mode="canvas" role="tab" aria-selected="true">Canvas</button>
+                <button type="button" data-mode="reader" role="tab" aria-selected="false">Reader</button>
+                <button type="button" data-mode="graph" role="tab" aria-selected="false">Graph</button>
+              </div>
+              <div class="win-right">
+                <span class="win-pill hide-md"><svg><use href="#i-branch"/></svg> main</span>
+                <span class="win-pill hide-md"><span class="win-pill-plus">+</span>12 <span class="win-pill-up">↑</span>5</span>
+                <span class="win-pill win-share">Share</span>
+                <span class="win-avatar" title="Weko">w</span>
+              </div>
+            </div>
+
+            <div class="win-canvas" id="winCanvas" data-mode="canvas">
+              <div class="artboards" id="artboards">
+
+                <!-- Artboard: cover story -->
+                <article class="art-cover artboard" data-article="context-engineering" role="button" tabindex="0" aria-label="打开封面文章：当 Agent 开始拥有记忆">
+                  <img src="assets/img/cover-memory.jpg" alt="破晓时分的云海与天光">
+                  <div class="ac-shade"></div>
+                  <div class="ac-top">
+                    <span class="glass-chip"><i class="chip-dot"></i>COVER STORY · 014</span>
+                    <span class="glass-chip">12 MIN READ</span>
+                  </div>
+                  <div class="ac-bottom">
+                    <span class="ac-kicker">AGENT 工程 — 海外精读</span>
+                    <h3>当 Agent 开始<br>拥有记忆</h3>
+                    <p>从上下文工程到长期记忆，一次把 Agent 的「记性」讲清楚。</p>
+                    <div class="ac-meta">
+                      <span class="mini-avatar">w</span>
+                      <span>Weko</span><i></i><span>2026.06.18</span>
+                    </div>
+                  </div>
+                  <span class="art-label">cover-story / 014</span>
+                </article>
+
+                <!-- Artboard: now -->
+                <aside class="art-now artboard" aria-label="此刻状态">
+                  <div class="an-head">
+                    <span class="an-label">此刻 · NOW</span>
+                    <span class="an-date">JUN 2026</span>
+                  </div>
+                  <div class="an-list">
+                    <div class="an-row">
+                      <span class="an-key">正在写</span>
+                      <div class="an-val"><strong>Context Engineering</strong><span>长程 Agent 的记忆系统</span></div>
+                      <span class="an-badge an-badge-blue">12′</span>
+                    </div>
+                    <div class="an-row">
+                      <span class="an-key">正在读</span>
+                      <div class="an-val"><strong>Building Effective Agents</strong><span>Anthropic · 精读批注中</span></div>
+                      <span class="an-badge">64%</span>
+                    </div>
+                    <div class="an-row">
+                      <span class="an-key">正在听</span>
+                      <div class="an-val"><strong>Deep Work Radio</strong><span>Lo-fi · 专注歌单</span></div>
+                      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                    </div>
+                  </div>
+                  <div class="an-foot">
+                    <span class="an-status"><i></i> Focus mode</span>
+                    <span class="an-weather">上海 24°C · 多云</span>
+                  </div>
+                </aside>
+
+                <!-- Artboard: knowledge graph -->
+                <aside class="art-graph artboard" aria-label="知识图谱预览">
+                  <div class="ag-head">
+                    <span class="an-label">知识图谱 · GRAPH</span>
+                    <span class="ag-live"><i></i>LIVE</span>
+                  </div>
+                  <svg class="graph-svg" viewBox="0 0 360 190" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="gGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#8FB0FF" stop-opacity=".9"/>
+                        <stop offset="100%" stop-color="#8FB0FF" stop-opacity="0"/>
+                      </radialGradient>
+                    </defs>
+                    <ellipse cx="180" cy="98" rx="138" ry="58" fill="none" stroke="rgba(255,255,255,.16)" stroke-dasharray="2 6"/>
+                    <ellipse cx="180" cy="98" rx="84" ry="34" fill="none" stroke="rgba(255,255,255,.2)"/>
+                    <g stroke="rgba(160,188,255,.45)" stroke-width="1">
+                      <path d="M180 98 92 56M180 98l104-42M180 98l-88 52M180 98l92 44M180 98l118 2"/>
+                    </g>
+                    <circle cx="180" cy="98" r="42" fill="url(#gGlow)" opacity=".35"/>
+                    <g fill="#fff">
+                      <circle cx="180" cy="98" r="7"/><circle cx="92" cy="56" r="4"/><circle cx="284" cy="56" r="4"/><circle cx="92" cy="150" r="4"/><circle cx="272" cy="142" r="4"/><circle cx="298" cy="100" r="3"/>
+                    </g>
+                    <g fill="rgba(170,196,255,.55)">
+                      <circle cx="128" cy="38" r="2"/><circle cx="232" cy="30" r="2.2"/><circle cx="326" cy="68" r="2"/><circle cx="38" cy="110" r="2"/><circle cx="150" cy="166" r="2"/><circle cx="322" cy="164" r="1.8"/>
+                    </g>
+                    <g font-family="Geist Mono, monospace" font-size="9" fill="#DCE6FF">
+                      <text x="180" y="82" text-anchor="middle" font-size="10">Weko</text>
+                      <text x="92" y="42" text-anchor="middle">Agent</text>
+                      <text x="284" y="42" text-anchor="middle">Design</text>
+                      <text x="84" y="168" text-anchor="middle">Memory</text>
+                      <text x="276" y="160" text-anchor="middle">Product</text>
+                      <text x="308" y="88" text-anchor="middle" opacity=".7">Notes</text>
+                    </g>
+                    <circle cx="180" cy="98" r="7" fill="none" stroke="#9DB6FF" stroke-width="1.2">
+                      <animate attributeName="r" values="7;19;7" dur="3.2s" repeatCount="indefinite"/>
+                      <animate attributeName="opacity" values=".8;0;.8" dur="3.2s" repeatCount="indefinite"/>
+                    </circle>
+                  </svg>
+                  <div class="ag-foot">
+                    <div><strong>46</strong><span>notes</span></div>
+                    <div><strong>05</strong><span>branches</span></div>
+                    <div><strong>12</strong><span>backlinks</span></div>
+                  </div>
+                </aside>
+
+                <!-- Floating tool rail -->
+                <div class="win-tools" aria-hidden="true">
+                  <span class="is-active"><svg><use href="#i-cursor"/></svg></span>
+                  <span><svg><use href="#i-frame"/></svg></span>
+                  <span><svg><use href="#i-type"/></svg></span>
+                  <span><svg><use href="#i-comment"/></svg></span>
+                </div>
+                <div class="win-zoom" aria-hidden="true">
+                  <span class="win-zoom-ring"></span> 100%
+                </div>
+
+                <!-- Collaborator cursors -->
+                <div class="cursor cursor-a" aria-hidden="true">
+                  <svg viewBox="0 0 20 20"><path d="M2 1.5 17 8.6l-6.2 1.7L8.6 17z" fill="#2B4DFF" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                  <span>Weko · 编辑中</span>
+                </div>
+                <div class="cursor cursor-b" aria-hidden="true">
+                  <svg viewBox="0 0 20 20"><path d="M2 1.5 17 8.6l-6.2 1.7L8.6 17z" fill="#F3B48F" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                  <span>Reader 12</span>
+                </div>
+              </div>
+
+              <!-- Agent prompt bar -->
+              <div class="agent-status" id="agentStatus"><i></i><span>Thinking…</span></div>
+              <div class="agent-bar">
+                <svg class="agent-spark"><use href="#i-spark"/></svg>
+                <span class="agent-typed" id="agentTyping">把第 014 期封面重新排版…</span>
+                <kbd>⌘ K</kbd>
+                <button class="agent-send" type="button" aria-label="发送（演示）" tabindex="-1"><svg><use href="#i-arrow-dn"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-stage-meta">
+            <span><i>01</i> 把想法放上画布</span>
+            <span class="drag-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V6.5a1.5 1.5 0 0 1 3 0V10m0-.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15c0 2.8-2.2 5-5 5h-1.2c-1.8 0-3.4-.8-4.5-2.2L4 13.7a1.5 1.5 0 0 1 2.3-1.9L9 14.2V11Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> 悬停、点击，和这张画布互动</span>
+            <span><i>02</i> 让好奇心自由生长</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-fade" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============================================================
+         METHOD / 方法
+    ============================================================ -->
+    <section class="section method" id="method" data-nav="light">
+      <div class="paper-dots" aria-hidden="true"></div>
+      <div class="container">
+        <div class="sec-top reveal">
+          <span class="sec-label"><i>01</i> METHOD / 工作方法</span>
+          <span class="sec-note">A repeatable loop for turning taste into judgment.</span>
+        </div>
+
+        <div class="method-head">
+          <h2 class="display reveal">
+            不止于写代码。<br>
+            <span class="dim"><span class="ph">产品判断、设计取舍</span><span class="ph">与 AI 工程实践，</span></span><br>
+            <span class="dim">都在这里沉淀为方法。</span>
+          </h2>
+          <div class="method-aside reveal" style="--d:.12s">
+            <p>我把每一次调研、原型与上线，都当作一次小型实验。过程被认真记录下来，就会变成下一次可以复用的起点。</p>
+            <div class="signature">
+              <span class="sig-mark">w</span>
+              <div><strong>Weko</strong><span>独立构建者 · 写作者</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="steps">
+          <div class="steps-track" aria-hidden="true">
+            <span class="steps-line"></span>
+            <span class="step-node" style="--p:12.5%"><i>01</i></span>
+            <span class="step-node" style="--p:37.5%"><i>02</i></span>
+            <span class="step-node" style="--p:62.5%"><i>03</i></span>
+            <span class="step-node" style="--p:87.5%"><i>04</i></span>
+          </div>
+
+          <div class="steps-grid">
+            <!-- Step 01 -->
+            <article class="step reveal" style="--d:.02s">
+              <div class="step-visual">
+                <span class="sv-corner tl"></span><span class="sv-corner tr"></span><span class="sv-corner bl"></span><span class="sv-corner br"></span>
+                <svg viewBox="0 0 340 210" aria-hidden="true">
+                  <g transform="rotate(-15 172 196)">
+                    <rect x="108" y="28" width="124" height="166" rx="10" fill="#fff" stroke="#1E2532" stroke-width="1.4"/>
+                    <path d="M124 54h64M124 66h84M124 78h48" stroke="#1E2532" stroke-width="1.3" opacity=".45" stroke-linecap="round"/>
+                  </g>
+                  <g transform="rotate(-5 176 196)">
+                    <rect x="114" y="27" width="124" height="166" rx="10" fill="#FCFCFA" stroke="#1E2532" stroke-width="1.4"/>
+                    <path d="M130 52h56M130 64h82M130 76h64" stroke="#1E2532" stroke-width="1.3" opacity=".45" stroke-linecap="round"/>
+                    <rect x="130" y="94" width="46" height="9" rx="4.5" fill="#E7ECFF" stroke="#2444E5" stroke-width="1.2"/>
+                  </g>
+                  <g transform="rotate(5 180 196)">
+                    <rect x="119" y="28" width="124" height="166" rx="10" fill="#fff" stroke="#1E2532" stroke-width="1.4"/>
+                    <path d="M135 54h70M135 66h48M135 78h82" stroke="#1E2532" stroke-width="1.3" opacity=".45" stroke-linecap="round"/>
+                  </g>
+                  <g transform="rotate(16 184 196)">
+                    <rect x="120" y="26" width="124" height="166" rx="10" fill="#fff" stroke="#1E2532" stroke-width="1.4"/>
+                    <rect x="134" y="42" width="96" height="48" rx="6" fill="#EDF1FF" stroke="#2444E5" stroke-width="1.2"/>
+                    <path d="M147 72l10-11 9 8 13-15 8 9" fill="none" stroke="#2444E5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M134 106h72M134 118h88M134 130h56" stroke="#1E2532" stroke-width="1.3" opacity=".45" stroke-linecap="round"/>
+                    <rect x="134" y="148" width="42" height="14" rx="7" fill="#101318"/>
+                    <circle cx="144" cy="155" r="2.4" fill="#8FA8FF"/>
+                    <path d="M150 155h16" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+                  </g>
+                  <circle cx="232" cy="90" r="34" fill="rgba(255,255,255,.72)" stroke="#2444E5" stroke-width="2.2"/>
+                  <circle cx="232" cy="90" r="25" fill="none" stroke="#2444E5" stroke-width="1.1" opacity=".3"/>
+                  <path d="M224 82a12 12 0 0 1 15-4" fill="none" stroke="#2444E5" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+                  <path d="m256 114 25 25" stroke="#2444E5" stroke-width="3.4" stroke-linecap="round"/>
+                  <g transform="translate(28 26)">
+                    <rect width="78" height="26" rx="13" fill="#fff" stroke="#1E2532" stroke-width="1.2"/>
+                    <circle cx="15" cy="13" r="3.5" fill="#2444E5"/>
+                    <text x="26" y="16.5" font-family="Geist Mono, monospace" font-size="8.5" fill="#1E2532" letter-spacing=".08em">INSIGHTS</text>
+                  </g>
+                  <g transform="translate(270 30)">
+                    <circle r="3" fill="#2444E5"/><circle cx="10" cy="9" r="1.6" fill="#1E2532" opacity=".4"/><circle cx="-7" cy="11" r="1.3" fill="#1E2532" opacity=".25"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="step-body">
+                <div class="step-meta"><span class="step-num">01</span><span class="step-en">SURVEY / 调研</span></div>
+                <h3>把问题看清楚</h3>
+                <p>试用同类产品，翻看真实用户反馈，在琐碎的抱怨里找出反复出现的需求。</p>
+              </div>
+            </article>
+
+            <!-- Step 02 -->
+            <article class="step reveal" style="--d:.1s">
+              <div class="step-visual">
+                <span class="sv-corner tl"></span><span class="sv-corner tr"></span><span class="sv-corner bl"></span><span class="sv-corner br"></span>
+                <svg viewBox="0 0 340 210" aria-hidden="true">
+                  <path d="M40 126 172 60l134 64-134 66z" fill="#fff" stroke="#1E2532" stroke-width="1.4" stroke-linejoin="round"/>
+                  <path d="M72 126 172 77l102 49-102 48zM104 124l68-34 72 34-72 35zM136 124l36-18 40 18-40 19z" fill="none" stroke="#1E2532" stroke-width="1" opacity=".16"/>
+                  <path d="M40 126 172 192l134-66" fill="none" stroke="#1E2532" stroke-width="1.4" opacity=".55"/>
+                  <ellipse cx="173" cy="126" rx="86" ry="41" fill="none" stroke="#2444E5" stroke-width="1.2" stroke-dasharray="4 5" opacity=".45"/>
+                  <ellipse cx="173" cy="126" rx="54" ry="26" fill="none" stroke="#2444E5" stroke-width="1.4" opacity=".7"/>
+                  <ellipse cx="173" cy="126" rx="27" ry="13" fill="rgba(36,68,229,.1)" stroke="#2444E5" stroke-width="1.8"/>
+                  <path d="M60 145c22-3 38-8 56-12s34-7 57-7" fill="none" stroke="#2444E5" stroke-width="1.8" stroke-dasharray="4 4" stroke-linecap="round"/>
+                  <circle cx="60" cy="145" r="4.5" fill="#fff" stroke="#2444E5" stroke-width="2"/>
+                  <circle cx="118" cy="132" r="3.5" fill="#2444E5"/>
+                  <circle cx="173" cy="126" r="5.5" fill="#2444E5"/>
+                  <circle cx="173" cy="126" r="11" fill="none" stroke="#2444E5" stroke-width="1.2" opacity=".5"/>
+                  <path d="M173 88v77M142 126h62" stroke="#2444E5" stroke-width="1" opacity=".28" stroke-dasharray="2 4"/>
+                  <g transform="translate(236 64)">
+                    <rect x="3" y="-3" width="66" height="26" rx="13" fill="#fff" stroke="#1E2532" stroke-width="1.2"/>
+                    <circle cx="17" cy="10" r="3.2" fill="#2444E5"/>
+                    <text x="27" y="13.5" font-family="Geist Mono, monospace" font-size="8.5" fill="#1E2532" letter-spacing=".08em">WHY?</text>
+                    <path d="M14 24 5 44" stroke="#2444E5" stroke-width="1.3" stroke-dasharray="2 3"/>
+                  </g>
+                  <g transform="translate(28 32)">
+                    <circle r="3" fill="#2444E5"/><circle cx="10" cy="9" r="1.6" fill="#1E2532" opacity=".4"/><circle cx="-7" cy="11" r="1.3" fill="#1E2532" opacity=".25"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="step-body">
+                <div class="step-meta"><span class="step-num">02</span><span class="step-en">PINPOINT / 定位</span></div>
+                <h3>找到卡住的那一步</h3>
+                <p>沿着用户的真实操作路径，定位他究竟停在哪里，再追问一句「为什么会这样」。</p>
+              </div>
+            </article>
+
+            <!-- Step 03 -->
+            <article class="step reveal" style="--d:.18s">
+              <div class="step-visual">
+                <span class="sv-corner tl"></span><span class="sv-corner tr"></span><span class="sv-corner bl"></span><span class="sv-corner br"></span>
+                <svg viewBox="0 0 340 210" aria-hidden="true">
+                  <path d="M52 98 158 46l134 46-106 52z" fill="#fff" stroke="#1E2532" stroke-width="1.4" stroke-linejoin="round"/>
+                  <path d="M66 118 172 66l134 46-106 52z" fill="#FBFBF9" stroke="#1E2532" stroke-width="1.4" stroke-linejoin="round"/>
+                  <path d="M80 138 186 86l134 46-106 52z" fill="#fff" stroke="#1E2532" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M52 98l14 20M158 46l14 20M292 92l14 20M186 144l14 20M80 138l14 20M240 184l14-20" fill="none" stroke="#1E2532" stroke-width="1" opacity=".32"/>
+                  <path d="M103 110 186 86l112 38-83 40z" fill="none" stroke="#1E2532" stroke-width="1" opacity=".2"/>
+                  <path d="M100 142 186 121l94 32" fill="none" stroke="#1E2532" stroke-width="1.1" opacity=".3"/>
+                  <rect x="148" y="134" width="76" height="26" rx="13" fill="#2444E5"/>
+                  <path d="M165 147h34M193 141l6 6-6 6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <g transform="translate(212 118)">
+                    <path d="M0 0v27l7.2-7.2 5 11.2 4.6-2.1-5-10.9 9.8-.8z" fill="#2444E5" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
+                  </g>
+                  <g fill="#fff" stroke="#2444E5" stroke-width="1.3">
+                    <rect x="272" y="128" width="7" height="7"/><rect x="272" y="168" width="7" height="7"/><rect x="62" y="152" width="7" height="7"/>
+                  </g>
+                  <g transform="translate(40 38)">
+                    <rect width="74" height="24" rx="12" fill="#fff" stroke="#1E2532" stroke-width="1.2"/>
+                    <text x="14" y="15.5" font-family="Geist Mono, monospace" font-size="8.5" fill="#1E2532" letter-spacing=".08em">PROTOTYPE</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="step-body">
+                <div class="step-meta"><span class="step-num">03</span><span class="step-en">PROTOTYPE / 实践</span></div>
+                <h3>和 Agent 一起搭原型</h3>
+                <p>不写冗长需求文档，直接和 AI Agent 把想法做成可以上手试用的东西。</p>
+              </div>
+            </article>
+
+            <!-- Step 04 -->
+            <article class="step reveal" style="--d:.26s">
+              <div class="step-visual">
+                <span class="sv-corner tl"></span><span class="sv-corner tr"></span><span class="sv-corner bl"></span><span class="sv-corner br"></span>
+                <svg viewBox="0 0 340 210" aria-hidden="true">
+                  <ellipse cx="170" cy="106" rx="126" ry="54" fill="none" stroke="#2444E5" stroke-width="1.1" stroke-dasharray="3 6" opacity=".45" transform="rotate(-10 170 106)"/>
+                  <g stroke="#2444E5" stroke-width="1.2" opacity=".5" fill="none">
+                    <path d="M140 92 72 62M200 88l68-32M134 118 92 152M206 118l66 34M216 104l74 4"/>
+                  </g>
+                  <g fill="#2444E5">
+                    <circle cx="106" cy="77" r="2.6"/><circle cx="236" cy="72" r="2.6"/><circle cx="113" cy="135" r="2.6"/><circle cx="238" cy="134" r="2.6"/><circle cx="256" cy="106" r="2.6"/>
+                  </g>
+                  <g transform="translate(46 42) rotate(-12)">
+                    <rect width="52" height="38" rx="9" fill="#fff" stroke="#1E2532" stroke-width="1.3"/>
+                    <path d="M11 13h22M11 21h30M11 29h16" stroke="#1E2532" stroke-width="1.2" opacity=".45" stroke-linecap="round"/>
+                    <circle cx="41" cy="11" r="2.6" fill="#2444E5"/>
+                  </g>
+                  <g transform="translate(244 28) rotate(9)">
+                    <rect width="52" height="38" rx="9" fill="#fff" stroke="#1E2532" stroke-width="1.3"/>
+                    <path d="M11 13h22M11 21h30M11 29h16" stroke="#1E2532" stroke-width="1.2" opacity=".45" stroke-linecap="round"/>
+                    <circle cx="41" cy="11" r="2.6" fill="#F0A27B"/>
+                  </g>
+                  <g transform="translate(62 138) rotate(7)">
+                    <rect width="54" height="38" rx="9" fill="#fff" stroke="#1E2532" stroke-width="1.3"/>
+                    <path d="M11 13h24M11 21h32M11 29h18" stroke="#1E2532" stroke-width="1.2" opacity=".45" stroke-linecap="round"/>
+                    <circle cx="43" cy="11" r="2.6" fill="#7FBFA8"/>
+                  </g>
+                  <g transform="translate(228 136) rotate(-8)">
+                    <rect width="54" height="38" rx="9" fill="#fff" stroke="#1E2532" stroke-width="1.3"/>
+                    <path d="M11 13h24M11 21h32M11 29h18" stroke="#1E2532" stroke-width="1.2" opacity=".45" stroke-linecap="round"/>
+                    <circle cx="43" cy="11" r="2.6" fill="#2444E5"/>
+                  </g>
+                  <g transform="translate(268 90) rotate(4)">
+                    <rect width="48" height="32" rx="8" fill="#fff" stroke="#1E2532" stroke-width="1.3"/>
+                    <path d="M10 12h20M10 19h28" stroke="#1E2532" stroke-width="1.2" opacity=".45" stroke-linecap="round"/>
+                  </g>
+                  <rect x="138" y="78" width="64" height="54" rx="14" fill="#2444E5"/>
+                  <rect x="150" y="92" width="40" height="5" rx="2.5" fill="#fff" opacity=".95"/>
+                  <rect x="150" y="103" width="26" height="5" rx="2.5" fill="#fff" opacity=".6"/>
+                  <rect x="150" y="114" width="16" height="5" rx="2.5" fill="#fff" opacity=".4"/>
+                  <circle cx="200" cy="80" r="5" fill="#fff" stroke="#2444E5" stroke-width="2"/>
+                  <path d="M284 26l20-8-6 20-5-8z" fill="#fff" stroke="#2444E5" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M293 38c4 8 10 13 20 15" fill="none" stroke="#2444E5" stroke-width="1.2" stroke-dasharray="2 4" stroke-linecap="round" opacity=".6"/>
+                </svg>
+              </div>
+              <div class="step-body">
+                <div class="step-meta"><span class="step-num">04</span><span class="step-en">SHARE / 沉淀</span></div>
+                <h3>写下来，才算真正完成</h3>
+                <p>把设计取舍、工程实践与踩过的坑写成文章，沉淀成别人也能复用的工具。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SELECTED WORK / 精选实践
+    ============================================================ -->
+    <section class="section work" id="work" data-nav="dark">
+      <div class="work-bg" aria-hidden="true">
+        <div class="work-grid"></div>
+        <div class="work-planet"></div>
+        <img class="work-earth" src="assets/img/cover-earth.jpg" alt="">
+        <svg class="work-orbits" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+          <circle cx="1160" cy="190" r="330" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="1"/>
+          <circle cx="1160" cy="190" r="470" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+          <ellipse cx="1160" cy="190" rx="560" ry="180" fill="none" stroke="rgba(140,170,255,.18)" stroke-width="1" transform="rotate(-18 1160 190)"/>
+          <path d="M0 780C320 620 660 760 920 560s420-300 520-370" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+        </svg>
+        <span class="work-aurora w-a"></span>
+        <span class="work-aurora w-b"></span>
+      </div>
+
+      <div class="container">
+        <div class="sec-top on-dark reveal">
+          <span class="sec-label"><i>02</i> SELECTED WORK / 精选实践</span>
+          <span class="sec-note">2024 — 2026 · Built, shipped &amp; written down.</span>
+        </div>
+
+        <div class="work-layout">
+          <div class="work-intro">
+            <h2 class="display on-dark reveal">做过一些产品，<br><span class="dim-dark">也留下一些方法。</span></h2>
+            <p class="lead-dark reveal" style="--d:.08s">从真实的内容沉淀与开发痛点出发，一边打磨设计，一边落地上线。每一个项目，都是一次把想法跑通的实验。</p>
+
+            <div class="work-stage reveal" style="--d:.14s">
+              <div class="work-previews">
+
+                <!-- Preview 0: Knowledge OS -->
+                <div class="work-preview is-active" data-preview="0">
+                  <div class="pv-os">
+                    <div class="pv-browser">
+                      <div class="pv-browser-bar">
+                        <span class="pv-dots"><i></i><i></i><i></i></span>
+                        <span class="pv-url">weko.blog / notes</span>
+                        <span class="pv-sync"><i></i>SYNCED</span>
+                      </div>
+                      <div class="pv-os-body">
+                        <aside class="pv-os-side">
+                          <span class="pv-side-logo"></span>
+                          <i class="on"></i><i></i><i></i><i></i><i></i>
+                        </aside>
+                        <div class="pv-os-main">
+                          <div class="pv-os-hero">
+                            <img src="assets/img/cover-earth.jpg" alt="">
+                            <div class="pv-os-hero-copy">
+                              <span>LOCAL-FIRST · MARKDOWN</span>
+                              <strong>把知识，写成<br>自己的索引。</strong>
+                            </div>
+                          </div>
+                          <div class="pv-os-stats">
+                            <div><b>120<small>ms</small></b><span>LCP 冷启动</span></div>
+                            <div><b>100<small>%</small></b><span>服务端直出</span></div>
+                            <div><b>0</b><span>外部追踪</span></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <span class="pv-chip chip-a"><i></i>sitemap.xml 已生成</span>
+                    <span class="pv-chip chip-b">llms.txt <b>GEO</b></span>
+                  </div>
+                </div>
+
+                <!-- Preview 1: Minimal Cobalt -->
+                <div class="work-preview" data-preview="1">
+                  <div class="pv-cobalt">
+                    <div class="pv-cobalt-head">
+                      <span>DESIGN.md — SPECIMEN 01</span><span>v2.4</span>
+                    </div>
+                    <div class="pv-cobalt-grid">
+                      <div class="pv-cobalt-aa"><span>Aa</span><small>Instrument Serif</small></div>
+                      <div class="pv-cobalt-right">
+                        <div class="pv-swatches">
+                          <span style="--c:#2444E5"><b>Cobalt</b><em>#2444E5</em></span>
+                          <span style="--c:#F4F2ED"><b>Paper</b><em>#F4F2ED</em></span>
+                          <span style="--c:#111318"><b>Ink</b><em>#111318</em></span>
+                        </div>
+                        <div class="pv-type-scale">
+                          <div><b>H1</b><i style="width:74%"></i><em>64 / 600</em></div>
+                          <div><b>H2</b><i style="width:52%"></i><em>32 / 600</em></div>
+                          <div><b>Body</b><i style="width:88%"></i><em>17 / 400</em></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pv-cobalt-foot">
+                      <span>少一层边框</span><span>多一分克制</span><span>阅读优先</span>
+                      <b>Rule 01 — 克制，是最高级的表达。</b>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Preview 2: Agent Workflow -->
+                <div class="work-preview" data-preview="2">
+                  <div class="pv-agent">
+                    <div class="pv-agent-head">
+                      <span>ONE-PERSON WORKFLOW</span><span class="pv-agent-live"><i></i>RUNNING</span>
+                    </div>
+                    <div class="pv-agent-flow">
+                      <svg viewBox="0 0 480 150" preserveAspectRatio="none" aria-hidden="true">
+                        <path class="flow-base" d="M48 96 C104 96 108 40 164 40 S228 110 284 110 344 46 400 46 432 80 450 84" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/>
+                        <path class="flow-live" d="M48 96 C104 96 108 40 164 40 S228 110 284 110 344 46 400 46 432 80 450 84" fill="none" stroke="#89A8FF" stroke-width="1.8" stroke-dasharray="5 8"/>
+                      </svg>
+                      <div class="pv-node" style="left:6%;top:56%"><i>01</i><strong>Plan</strong><span>先写清目标与边界</span></div>
+                      <div class="pv-node" style="left:29%;top:14%"><i>02</i><strong>Build</strong><span>隔离工作区执行</span></div>
+                      <div class="pv-node" style="left:52%;top:62%"><i>03</i><strong>Verify</strong><span>浏览器真实验收</span></div>
+                      <div class="pv-node" style="left:75%;top:17%"><i>04</i><strong>Ship</strong><span>release:check 放行</span></div>
+                    </div>
+                    <div class="pv-agent-term">
+                      <span class="term-prompt">$</span> release:check
+                      <span class="term-ok">✓ lint</span><span class="term-ok">✓ types</span><span class="term-ok">✓ privacy</span><span class="term-ok">✓ build</span>
+                      <b>5/5 passed</b>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="work-stage-foot">
+                <div class="work-stage-info">
+                  <span class="wsi-num" id="workIndex">01</span>
+                  <div>
+                    <strong id="workLabel">Weko 个人博客与知识库</strong>
+                    <span id="workSub">球体 · 知识索引</span>
+                  </div>
+                </div>
+                <div class="work-stage-ctrl">
+                  <div class="work-progress"><span id="workProgressBar"></span></div>
+                  <button type="button" id="workPrev" aria-label="上一个项目"><svg style="transform:rotate(180deg)"><use href="#i-arrow"/></svg></button>
+                  <button type="button" id="workNext" aria-label="下一个项目"><svg><use href="#i-arrow"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-list">
+            <article class="work-card is-active reveal" data-work="0" tabindex="0" role="button" aria-pressed="true" style="--d:.06s">
+              <div class="wc-top">
+                <span class="wc-num">01</span>
+                <span class="wc-shape"><i class="shape-orb"></i>球体 · 知识索引</span>
+                <span class="wc-year">2026</span>
+              </div>
+              <h3>Weko 个人博客与知识库系统</h3>
+              <p>基于 Next.js App Router + 本地 Markdown + SQLite 自动回退架构，服务端直出完整语义 HTML，自动生成 sitemap.xml、llms.txt 与 rss.xml，兼顾搜索收录与 AI 可读性。</p>
+              <div class="wc-foot">
+                <div class="tags"><span>Next.js</span><span>SEO / GEO</span><span>Local Markdown</span></div>
+                <button class="wc-link" type="button" data-article="weko-blog">阅读拆解 <svg><use href="#i-arrow"/></svg></button>
+              </div>
+            </article>
+
+            <article class="work-card reveal" data-work="1" tabindex="0" role="button" aria-pressed="false" style="--d:.12s">
+              <div class="wc-top">
+                <span class="wc-num">02</span>
+                <span class="wc-shape"><i class="shape-cube"></i>立方体 · 设计系统</span>
+                <span class="wc-year">2026</span>
+              </div>
+              <h3>Minimal Cobalt Editorial UI 设计规范</h3>
+              <p>拆解如何摆脱「紫色渐变 + 发光卡片」的 AI 模板味：以克莱因钴蓝与冷灰白纸面建立精简 Design Token，减少边框嵌套、打磨阅读器字号与衬线切换，并沉淀为仓库级 DESIGN.md。</p>
+              <div class="wc-foot">
+                <div class="tags"><span>DESIGN.md</span><span>Cobalt Token</span><span>Typography</span></div>
+                <button class="wc-link" type="button" data-article="minimal-cobalt-ui">阅读拆解 <svg><use href="#i-arrow"/></svg></button>
+              </div>
+            </article>
+
+            <article class="work-card reveal" data-work="2" tabindex="0" role="button" aria-pressed="false" style="--d:.18s">
+              <div class="wc-top">
+                <span class="wc-num">03</span>
+                <span class="wc-shape"><i class="shape-ring"></i>扭环 · 工作流</span>
+                <span class="wc-year">2026</span>
+              </div>
+              <h3>One-Person AI Agent 实战工作流</h3>
+              <p>从零理清 AI Agent 读写本地代码、执行命令与浏览器验收的工程边界，把独立工作区隔离、Plan 先行、内容规范 Lint 与 release:check 发布前检查，串联成一人团队可长期复用的研发闭环。</p>
+              <div class="wc-foot">
+                <div class="tags"><span>Agent SOP</span><span>Release Check</span><span>Automation</span></div>
+                <button class="wc-link" type="button" data-article="agent-workflow">阅读拆解 <svg><use href="#i-arrow"/></svg></button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TOOLS / 工具与系统
+    ============================================================ -->
+    <section class="section tools" id="tools" data-nav="light">
+      <div class="paper-dots" aria-hidden="true"></div>
+      <div class="tools-glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="sec-top reveal">
+          <span class="sec-label"><i>03</i> TOOLS &amp; SYSTEMS / 工具系统</span>
+          <a href="https://github.com/wulinjun007?tab=repositories" target="_blank" rel="noopener" class="sec-link">在 GitHub 查看全部仓库 <svg><use href="#i-arrow-ur"/></svg></a>
+        </div>
+
+        <div class="tools-head">
+          <h2 class="display reveal">流程里的阻力，<br><span class="dim">写成自己的工具。</span></h2>
+          <p class="lead-light reveal" style="--d:.1s">遇到重复的阻力，就把它做成工具；遇到反复踩的坑，就把它写成规范。下面这些，是我每天真正在用的系统。</p>
+        </div>
+
+        <div class="tools-grid">
+          <!-- Tool 1 -->
+          <article class="tool-card span-7 reveal" data-article="weko-blog" tabindex="0" role="button" aria-label="了解 weko.blog 独立站" style="--d:.02s">
+            <div class="tool-top">
+              <span class="tool-icon"><svg><use href="#i-globe"/></svg></span>
+              <span class="tool-more">了解更多 <svg><use href="#i-arrow"/></svg></span>
+            </div>
+            <div class="tool-art art-site" aria-hidden="true">
+              <div class="mini-browser">
+                <div class="mini-bar"><i></i><i></i><i></i><span>weko.blog</span><b>SSR</b></div>
+                <div class="mini-page">
+                  <div class="mini-hero">
+                    <img src="assets/img/cover-aerial.jpg" alt="">
+                    <div><small>KNOWLEDGE OS</small><b>思想，需要有<br>自己的居所。</b></div>
+                  </div>
+                  <div class="mini-cards"><span></span><span></span><span></span></div>
+                </div>
+              </div>
+              <span class="float-badge fb-a"><i></i>llms.txt</span>
+              <span class="float-badge fb-b">120ms</span>
+            </div>
+            <div class="tool-body">
+              <h3>weko.blog 独立站</h3>
+              <p>Next.js SSR + 本地 Markdown 知识库，自动同步 Sitemap、RSS 与 llms.txt，打造高信噪比的个人数字花园。</p>
+              <div class="tool-tags"><span>Next.js</span><span>Local Markdown</span><span>SEO / GEO</span></div>
+            </div>
+          </article>
+
+          <!-- Tool 2 -->
+          <article class="tool-card span-5 reveal" data-article="geo-article-auditor" tabindex="0" role="button" aria-label="了解 geo-article-auditor" style="--d:.08s">
+            <div class="tool-top">
+              <span class="tool-icon"><svg><use href="#i-shield"/></svg></span>
+              <span class="tool-more">了解更多 <svg><use href="#i-arrow"/></svg></span>
+            </div>
+            <div class="tool-art art-audit" aria-hidden="true">
+              <div class="audit-panel">
+                <div class="audit-head"><span>article.md</span><b>96</b><small>/100</small></div>
+                <div class="audit-row"><i><svg><use href="#i-check"/></svg></i><span>frontmatter 完整</span><em>pass</em></div>
+                <div class="audit-row"><i><svg><use href="#i-check"/></svg></i><span>标题层级清晰</span><em>pass</em></div>
+                <div class="audit-row"><i><svg><use href="#i-check"/></svg></i><span>摘要长度 92 字</span><em>pass</em></div>
+                <div class="audit-bar"><span></span></div>
+              </div>
+            </div>
+            <div class="tool-body">
+              <h3>geo-article-auditor</h3>
+              <p>一键体检 Markdown 文章的 frontmatter 完整性、标题层级与摘要长度，把关搜索引擎与 AI 收录友好度。</p>
+              <div class="tool-tags"><span>CLI</span><span>Content Lint</span><span>GEO</span></div>
+            </div>
+          </article>
+
+          <!-- Tool 3 -->
+          <article class="tool-card span-4 reveal" data-article="minimal-cobalt-ui" tabindex="0" role="button" aria-label="了解 Minimal Cobalt UI" style="--d:.02s">
+            <div class="tool-top">
+              <span class="tool-icon"><svg><use href="#i-grid"/></svg></span>
+              <span class="tool-more">了解更多 <svg><use href="#i-arrow"/></svg></span>
+            </div>
+            <div class="tool-art art-cobalt" aria-hidden="true">
+              <div class="cobalt-tile"><span>Aa</span><small>Cobalt</small></div>
+              <div class="cobalt-tile light"><span>纸</span><small>Paper</small></div>
+              <div class="cobalt-spec"><b>DESIGN.md</b><div><span style="width:80%"></span><span style="width:56%"></span><span style="width:68%"></span></div></div>
+            </div>
+            <div class="tool-body">
+              <h3>Minimal Cobalt UI</h3>
+              <p>克制、少边框嵌套的出版级设计系统规范，沉淀为仓库内 DESIGN.md，约束 AI 稳定还原页面质感。</p>
+              <div class="tool-tags"><span>Design Token</span><span>DESIGN.md</span></div>
+            </div>
+          </article>
+
+          <!-- Tool 4 -->
+          <article class="tool-card span-4 reveal" data-article="agent-workflow" tabindex="0" role="button" aria-label="了解 AI Workflow Kit" style="--d:.08s">
+            <div class="tool-top">
+              <span class="tool-icon"><svg><use href="#i-layers"/></svg></span>
+              <span class="tool-more">了解更多 <svg><use href="#i-arrow"/></svg></span>
+            </div>
+            <div class="tool-art art-flow" aria-hidden="true">
+              <div class="flow-term">
+                <div class="flow-term-head"><span><i></i><i></i><i></i></span><em>release:check</em></div>
+                <p><b>$</b> npm run release:check</p>
+                <p><i>✓</i> content lint <span>0 errors</span></p>
+                <p><i>✓</i> typescript <span>clean</span></p>
+                <p><i>✓</i> privacy tests <span>5/5</span></p>
+                <p><i>✓</i> production build <span>120ms</span></p>
+              </div>
+            </div>
+            <div class="tool-body">
+              <h3>AI Workflow Kit</h3>
+              <p>把内容检查、TypeScript 校验、隐私回归测试与生产构建，整合成一条 release:check 门禁命令。</p>
+              <div class="tool-tags"><span>Agent SOP</span><span>Release Gate</span></div>
+            </div>
+          </article>
+
+          <!-- Tool 5 -->
+          <article class="tool-card span-4 reveal" data-article="model-selection" tabindex="0" role="button" aria-label="了解大模型实战选型" style="--d:.14s">
+            <div class="tool-top">
+              <span class="tool-icon"><svg><use href="#i-cpu"/></svg></span>
+              <span class="tool-more">了解更多 <svg><use href="#i-arrow"/></svg></span>
+            </div>
+            <div class="tool-art art-models" aria-hidden="true">
+              <div class="model-bars">
+                <div><span class="mb-name">Agent 规划</span><span class="mb-track"><i style="--w:86%;--c:#2444E5"></i></span><em>4.6</em></div>
+                <div><span class="mb-name">多模态理解</span><span class="mb-track"><i style="--w:72%;--c:#F0A27B"></i></span><em>4.1</em></div>
+                <div><span class="mb-name">中文批处理</span><span class="mb-track"><i style="--w:92%;--c:#3BA88C"></i></span><em>4.8</em></div>
+                <div><span class="mb-name">长上下文</span><span class="mb-track"><i style="--w:64%;--c:#111318"></i></span><em>3.9</em></div>
+              </div>
+              <span class="model-note">实测 4 款主力模型 · 持续更新</span>
+            </div>
+            <div class="tool-body">
+              <h3>大模型实战选型</h3>
+              <p>不看跑分榜单，按主 Agent 规划、多模态理解与中文批处理分层，记录一线真实体感与选型结论。</p>
+              <div class="tool-tags"><span>Model Notes</span><span>Benchmark</span></div>
+            </div>
+          </article>
+
+          <!-- Tool 6 -->
+          <article class="tool-card span-12 tool-wide reveal" data-article="building-effective-agents" tabindex="0" role="button" aria-label="了解海外工程精选收录" style="--d:.06s">
+            <div class="tool-wide-copy">
+              <div class="tool-top">
+                <span class="tool-icon"><svg><use href="#i-book"/></svg></span>
+                <span class="tool-more">进入精读 <svg><use href="#i-arrow"/></svg></span>
+              </div>
+              <h3>海外工程精选收录</h3>
+              <p>围绕 AI 基础原理、Agent 工程实践与内容产品增长，持续沉淀高密度海外长文精读与个人批注。不追热点，只读那些过半年依然值得重读的文章。</p>
+              <div class="tool-tags"><span>Context Engineering</span><span>Building Effective Agents</span><span>Product Growth</span></div>
+            </div>
+            <div class="tool-wide-art" aria-hidden="true">
+              <div class="fan-card fc-1"><img src="assets/img/cover-nebula.jpg" alt=""><span><b>01</b> Building Effective Agents</span></div>
+              <div class="fan-card fc-2"><img src="assets/img/cover-stars.jpg" alt=""><span><b>02</b> Pretrain → Reasoning</span></div>
+              <div class="fan-card fc-3"><img src="assets/img/cover-memory.jpg" alt=""><span><b>03</b> Context Engineering</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>CONTEXT ENGINEERING</span><i>✦</i><span>AGENTIC WORKFLOWS</span><i>✦</i><span>MINIMAL COBALT UI</span><i>✦</i><span>LOCAL-FIRST MARKDOWN</span><i>✦</i><span>DESIGN AS CODE</span><i>✦</i><span>BUILD IN PUBLIC</span><i>✦</i>
+        <span>CONTEXT ENGINEERING</span><i>✦</i><span>AGENTIC WORKFLOWS</span><i>✦</i><span>MINIMAL COBALT UI</span><i>✦</i><span>LOCAL-FIRST MARKDOWN</span><i>✦</i><span>DESIGN AS CODE</span><i>✦</i><span>BUILD IN PUBLIC</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         JOURNAL / 专栏文章
+    ============================================================ -->
+    <section class="section journal" id="journal" data-nav="light">
+      <div class="paper-dots" aria-hidden="true"></div>
+      <div class="container">
+        <div class="sec-top reveal">
+          <span class="sec-label"><i>04</i> JOURNAL / 专栏文章</span>
+          <span class="sec-note">原创博客 · 海外精读 · 工具笔记 · 持续更新</span>
+        </div>
+
+        <div class="journal-head">
+          <h2 class="display reveal">不断学习，不断沉淀，<br><span class="dim">并坚持分享。</span></h2>
+          <div class="journal-head-aside reveal" style="--d:.1s">
+            <p>把读过的论文、踩过的坑、跑通的流程，写成可以反复翻阅的文章。所有内容都来自真实实践，而不是二手转述。</p>
+            <button type="button" class="btn btn-ink" id="journalAllBtn">浏览全部文章 <svg><use href="#i-arrow-dn"/></svg></button>
+          </div>
+        </div>
+
+        <!-- Featured (all filter only) -->
+        <div class="featured-wrap" id="featuredWrap">
+          <article class="feature-card reveal" data-article="context-engineering" tabindex="0" role="button" aria-label="阅读：Context Engineering：如何让长程 Agent 不再失忆">
+            <div class="feature-media">
+              <img src="assets/img/cover-memory.jpg" alt="破晓时分的云海">
+              <div class="feature-shade"></div>
+              <div class="feature-chips">
+                <span class="cat-chip"><i class="dot" style="--c:#FF8A5B"></i>Agent 工程</span>
+                <span class="ghost-chip">海外精读</span>
+              </div>
+              <span class="feature-flag">EDITOR'S PICK</span>
+              <button class="bookmark-btn" type="button" data-save="context-engineering" aria-label="收藏文章" aria-pressed="false"><svg><use href="#i-bookmark"/></svg></button>
+            </div>
+            <div class="feature-body">
+              <div class="post-meta"><span>2026.06.18</span><i></i><span>12 分钟阅读</span><i></i><span>约 3,800 字</span></div>
+              <h3>Context Engineering：<br>如何让长程 Agent 不再失忆</h3>
+              <p>上下文不是越长越好。把 Agent 的「工作记忆」当作一套可设计的系统——从写入、压缩到检索，拆解长程任务里最关键的那些取舍。</p>
+              <div class="feature-foot">
+                <div class="post-author"><span class="mini-avatar dark">w</span><div><strong>Weko</strong><span>独立构建者</span></div></div>
+                <span class="read-link">阅读全文 <span class="read-orb"><svg><use href="#i-arrow"/></svg></span></span>
+              </div>
+            </div>
+          </article>
+
+          <div class="feature-side">
+            <article class="side-card reveal" data-article="minimal-cobalt-ui" tabindex="0" role="button" style="--d:.06s" aria-label="阅读：Minimal Cobalt Editorial UI">
+              <div class="side-thumb"><img src="assets/img/cover-silk.jpg" alt="白色流动线条"></div>
+              <div class="side-body">
+                <div class="post-meta"><span style="--c:#4C6BFF" class="cat-text">原创博客</span><i></i><span>9 分钟</span></div>
+                <h3>Minimal Cobalt Editorial UI：摆脱 AI 模板味的设计规范</h3>
+                <span class="side-more">设计拆解 <svg><use href="#i-arrow"/></svg></span>
+              </div>
+              <button class="bookmark-btn on-paper" type="button" data-save="minimal-cobalt-ui" aria-label="收藏文章" aria-pressed="false"><svg><use href="#i-bookmark"/></svg></button>
+            </article>
+
+            <article class="side-card reveal" data-article="agent-workflow" tabindex="0" role="button" style="--d:.12s" aria-label="阅读：One-Person AI Agent 实战工作流">
+              <div class="side-thumb"><img src="assets/img/cover-plane.jpg" alt="云层之上的机翼"></div>
+              <div class="side-body">
+                <div class="post-meta"><span style="--c:#FF8A5B" class="cat-text">Agent 工程</span><i></i><span>11 分钟</span></div>
+                <h3>One-Person AI Agent 实战工作流</h3>
+                <span class="side-more">工作流 <svg><use href="#i-arrow"/></svg></span>
+              </div>
+              <button class="bookmark-btn on-paper" type="button" data-save="agent-workflow" aria-label="收藏文章" aria-pressed="false"><svg><use href="#i-bookmark"/></svg></button>
+            </article>
+
+            <article class="quote-card reveal" data-article="context-engineering" tabindex="0" role="button" style="--d:.18s" aria-label="阅读海外精读：Context Engineering">
+              <div class="quote-stars" aria-hidden="true"></div>
+              <div class="quote-orb" aria-hidden="true"></div>
+              <span class="quote-label">OVERSEAS READING / 海外精读</span>
+              <p>每周精读一篇高密度长文，<br>补上自己的判断与批注。</p>
+              <span class="quote-link">从这篇精读开始 <svg><use href="#i-arrow"/></svg></span>
+            </article>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="journal-toolbar reveal">
+          <div class="filters" id="filterBar" role="tablist" aria-label="文章分类">
+            <button type="button" class="filter is-active" data-filter="all" role="tab" aria-selected="true">全部 <sup>9</sup></button>
+            <button type="button" class="filter" data-filter="blog" role="tab" aria-selected="false"><i class="dot" style="--c:#4C6BFF"></i>原创博客 <sup>3</sup></button>
+            <button type="button" class="filter" data-filter="agent" role="tab" aria-selected="false"><i class="dot" style="--c:#FF8A5B"></i>Agent 工程 <sup>3</sup></button>
+            <button type="button" class="filter" data-filter="basics" role="tab" aria-selected="false"><i class="dot" style="--c:#3B8DFF"></i>AI 原理 <sup>2</sup></button>
+            <button type="button" class="filter" data-filter="growth" role="tab" aria-selected="false"><i class="dot" style="--c:#E46AA6"></i>产品增长 <sup>2</sup></button>
+            <button type="button" class="filter" data-filter="models" role="tab" aria-selected="false"><i class="dot" style="--c:#27A98A"></i>模型与工具 <sup>2</sup></button>
+            <button type="button" class="filter filter-saved" data-filter="saved" role="tab" aria-selected="false"><svg><use href="#i-bookmark"/></svg>稍后阅读 <sup id="savedCount">0</sup></button>
+          </div>
+          <span class="journal-count" id="journalCount">正在展示 9 篇文章</span>
+        </div>
+
+        <!-- Grid -->
+        <div class="journal-grid" id="journalGrid"></div>
+        <div class="journal-empty" id="journalEmpty" hidden>
+          <div class="empty-orb"><svg><use href="#i-bookmark"/></svg></div>
+          <h3>这里还空着</h3>
+          <p id="emptyText">点击文章卡片右上角的书签，把想读的内容先放进这里。</p>
+          <button type="button" class="btn btn-ink" id="emptyReset">浏览全部文章</button>
+        </div>
+      </div>
+
+      <!-- Stats band -->
+      <div class="container">
+        <div class="stats reveal">
+          <div class="stats-head">
+            <span class="sec-label"><i>05</i> IN NUMBERS / 一些数字</span>
+            <span class="sec-note">Measured, not guessed.</span>
+          </div>
+          <div class="stats-grid">
+            <div class="stat">
+              <div class="stat-num"><span class="count" data-target="12">0</span><em>+</em></div>
+              <strong>原创长文与海外精读</strong>
+              <span>Essays &amp; annotations</span>
+            </div>
+            <div class="stat">
+              <div class="stat-num"><span class="count" data-target="6" data-pad="2">00</span></div>
+              <strong>自研项目与日常工具</strong>
+              <span>Projects &amp; tools</span>
+            </div>
+            <div class="stat">
+              <div class="stat-num"><span class="count" data-target="4" data-pad="2">00</span></div>
+              <strong>主力模型持续实测</strong>
+              <span>Models in daily use</span>
+            </div>
+            <div class="stat">
+              <div class="stat-num"><span class="count" data-target="120">0</span><em>ms</em></div>
+              <strong>冷启动 LCP 实测</strong>
+              <span>Performance budget</span>
+            </div>
+          </div>
+          <svg class="signal-wave" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="waveA" x1="0" x2="1"><stop offset="0" stop-color="#2444E5" stop-opacity="0"/><stop offset=".5" stop-color="#2444E5" stop-opacity=".55"/><stop offset="1" stop-color="#2444E5" stop-opacity="0"/></linearGradient>
+              <linearGradient id="waveB" x1="0" x2="1"><stop offset="0" stop-color="#F0A27B" stop-opacity="0"/><stop offset=".5" stop-color="#F0A27B" stop-opacity=".6"/><stop offset="1" stop-color="#F0A27B" stop-opacity="0"/></linearGradient>
+              <linearGradient id="waveC" x1="0" x2="1"><stop offset="0" stop-color="#3BA88C" stop-opacity="0"/><stop offset=".5" stop-color="#3BA88C" stop-opacity=".5"/><stop offset="1" stop-color="#3BA88C" stop-opacity="0"/></linearGradient>
+            </defs>
+            <path d="M0 64C120 64 150 24 270 30s160 52 290 46 170-68 300-54 180 34 340 14" fill="none" stroke="url(#waveA)" stroke-width="1.6"/>
+            <path d="M0 84C140 84 180 46 310 54s170 44 310 32 180-50 310-34 170 24 270 10" fill="none" stroke="url(#waveB)" stroke-width="1.4"/>
+            <path d="M0 46C150 46 190 78 330 72s190-40 330-26 190 30 320 12 170-22 220-12" fill="none" stroke="url(#waveC)" stroke-width="1.3"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONNECT / ABOUT & SUBSCRIBE
+    ============================================================ -->
+    <section class="section connect" id="about" data-nav="dark">
+      <div class="connect-bg" aria-hidden="true">
+        <div class="connect-grid"></div>
+        <canvas class="stars-canvas" id="connectStars"></canvas>
+        <img class="connect-earth" src="assets/img/cover-earth.jpg" alt="">
+        <span class="connect-aurora ca-a"></span>
+        <span class="connect-aurora ca-b"></span>
+        <svg class="connect-orbits" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+          <circle cx="1090" cy="430" r="300" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+          <circle cx="1090" cy="430" r="440" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+          <ellipse cx="1090" cy="430" rx="610" ry="170" fill="none" stroke="rgba(150,180,255,.2)" stroke-width="1" transform="rotate(-22 1090 430)"/>
+          <path d="M-40 690C260 610 520 760 820 590s440-300 660-330" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <div class="container">
+        <div class="connect-card reveal">
+          <div class="connect-main">
+            <div class="sec-top on-dark" style="margin-bottom:34px">
+              <span class="sec-label"><i>06</i> OPEN &amp; CONNECTED / 开放与连接</span>
+            </div>
+            <h2 class="display on-dark">热爱的事情，<br><span class="dim-dark">我会一直做下去。</span></h2>
+            <p class="connect-lead">我一直在用 AI 探索独立开发、极简界面设计与个人知识管理，把真实跑通的方法、工具与踩坑记录整理成文章公开分享。希望这些高信噪比的内容对你有帮助，也欢迎随时交流。</p>
+
+            <form class="subscribe" id="subscribeForm" novalidate>
+              <label for="subscribeEmail" class="subscribe-label" id="subscribe">订阅更新 <span>THE WEEKLY SIGNAL</span></label>
+              <div class="subscribe-row">
+                <div class="subscribe-field">
+                  <svg><use href="#i-mail"/></svg>
+                  <input type="email" id="subscribeEmail" name="email" placeholder="你的邮箱地址" autocomplete="email" required aria-describedby="subscribeHint">
+                </div>
+                <button type="submit" class="btn btn-light">订阅 <span class="btn-orb"><svg><use href="#i-arrow"/></svg></span></button>
+              </div>
+              <p class="subscribe-hint" id="subscribeHint">每周一封，只发我真正想推荐的东西。随时退订，不打扰。</p>
+              <div class="subscribe-success" role="status">
+                <i><svg><use href="#i-check"/></svg></i>
+                <span>订阅成功！下一封信号会寄往 <strong id="subscribedEmail"></strong>。</span>
+              </div>
+            </form>
+          </div>
+
+          <div class="connect-side">
+            <a href="https://github.com/wulinjun007" target="_blank" rel="noopener" class="connect-link">
+              <span class="cl-icon"><svg><use href="#i-github"/></svg></span>
+              <span class="cl-copy"><strong>GitHub</strong><span>查看开源项目与日常代码实践</span></span>
+              <svg class="cl-arrow"><use href="#i-arrow-ur"/></svg>
+            </a>
+            <a href="rss.xml" target="_blank" rel="noopener" class="connect-link">
+              <span class="cl-icon"><svg><use href="#i-rss"/></svg></span>
+              <span class="cl-copy"><strong>RSS 订阅源</strong><span>在任意阅读器里第一时间获取更新</span></span>
+              <svg class="cl-arrow"><use href="#i-arrow-ur"/></svg>
+            </a>
+            <a href="llms.txt" target="_blank" rel="noopener" class="connect-link">
+              <span class="cl-icon"><svg><use href="#i-file"/></svg></span>
+              <span class="cl-copy"><strong>llms.txt · AI 索引</strong><span>面向大模型与 AI 搜索的结构化入口</span></span>
+              <svg class="cl-arrow"><use href="#i-arrow-ur"/></svg>
+            </a>
+            <div class="connect-talk">
+              <div>
+                <span class="talk-label"><i></i>和我聊聊</span>
+                <p>探讨 AI Agent 工作流、极简产品设计，或者一次有趣的独立开发合作。</p>
+              </div>
+              <a href="mailto:hello@weko.blog" class="talk-btn">写封邮件 <svg><use href="#i-arrow-ur"/></svg></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+          <div class="footer-main">
+            <div class="footer-brand">
+              <a class="brand brand-light" href="#top" aria-label="回到顶部">
+                <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+                  <circle cx="16" cy="16" r="10.8" fill="none" stroke="currentColor" stroke-width="2.1"/>
+                  <ellipse cx="16" cy="16" rx="14.2" ry="4.8" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-28 16 16)"/>
+                  <circle cx="16" cy="16" r="3.2" fill="currentColor"/>
+                  <circle cx="27" cy="10.4" r="1.8" fill="#7E9BFF"/>
+                </svg>
+                <span class="brand-word">weko</span>
+              </a>
+              <p>用好奇心探索世界。<br>把想法做成作品，把过程写成方法。</p>
+              <div class="footer-socials">
+                <a href="https://github.com/wulinjun007" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+                <a href="rss.xml" target="_blank" rel="noopener" aria-label="RSS"><svg><use href="#i-rss"/></svg></a>
+                <a href="llms.txt" target="_blank" rel="noopener" aria-label="llms.txt"><svg><use href="#i-file"/></svg></a>
+              </div>
+            </div>
+
+            <div class="footer-col">
+              <h4>项目与工具</h4>
+              <a href="#work" data-work-jump="0">Weko 个人博客系统</a>
+              <a href="#tools" data-article="geo-article-auditor">geo-article-auditor</a>
+              <a href="#tools" data-article="minimal-cobalt-ui">Minimal Cobalt UI</a>
+              <a href="#tools" data-article="agent-workflow">One-Person AI Workflow</a>
+            </div>
+            <div class="footer-col">
+              <h4>知识与专栏</h4>
+              <a href="#journal" data-filter-jump="all">全部文章</a>
+              <a href="#journal" data-filter-jump="agent">Agent 工程</a>
+              <a href="#journal" data-filter-jump="basics">AI 原理与精读</a>
+              <a href="#journal" data-filter-jump="models">模型与工具</a>
+              <a href="#about">关于 Weko</a>
+            </div>
+            <div class="footer-col">
+              <h4>订阅与索引</h4>
+              <a href="rss.xml" target="_blank" rel="noopener">RSS 订阅源</a>
+              <a href="llms.txt" target="_blank" rel="noopener">llms.txt（AI 索引）</a>
+              <a href="sitemap.xml" target="_blank" rel="noopener">Sitemap 站点地图</a>
+              <a href="robots.txt" target="_blank" rel="noopener">robots.txt</a>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <span>© 2026 Weko · 用好奇心持续构建</span>
+            <span class="footer-mid">上海 · Shanghai — 有时候也在路上</span>
+            <button type="button" class="footer-top" id="footerTop">回到顶部 <svg><use href="#i-arrow-dn"/></svg></button>
+          </div>
+
+          <div class="footer-watermark" aria-hidden="true">weko</div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating back to top -->
+  <button type="button" class="to-top" id="toTop" aria-label="回到顶部">
+    <svg class="to-top-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="rgba(127,127,127,.25)" stroke-width="1.5"/><circle id="toTopRing" cx="24" cy="24" r="21" fill="none" stroke="#5B7BFF" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="131.95" stroke-dashoffset="131.95"/></svg>
+    <svg class="to-top-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <!-- ============================================================
+       SEARCH OVERLAY
+  ============================================================ -->
+  <div class="search-overlay" id="searchOverlay" hidden>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索全站">
+      <div class="search-field">
+        <svg><use href="#i-search"/></svg>
+        <input type="text" id="searchInput" placeholder="搜索文章、项目与工具…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+        <button type="button" class="search-esc" id="searchClose" aria-label="关闭搜索">ESC</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+      <div class="search-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>esc</kbd> 关闭</span>
+        <span class="search-foot-note">全站索引 · 12 篇文章 · 6 个工具</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ARTICLE READER
+  ============================================================ -->
+  <div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="reader-bar">
+      <div class="reader-bar-in">
+        <button type="button" class="reader-back" id="readerBack" aria-label="返回专栏"><svg style="transform:rotate(180deg)"><use href="#i-arrow"/></svg><span>返回专栏</span></button>
+        <div class="reader-brand">
+          <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10.8" fill="none" stroke="currentColor" stroke-width="2.1"/><ellipse cx="16" cy="16" rx="14.2" ry="4.8" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-28 16 16)"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/></svg>
+          <span>weko <i>/ journal</i></span>
+        </div>
+        <div class="reader-actions">
+          <button type="button" class="reader-act" id="readerBookmark" aria-label="收藏文章" aria-pressed="false"><svg><use href="#i-bookmark"/></svg><span>收藏</span></button>
+          <button type="button" class="reader-act" id="readerShare" aria-label="复制分享链接"><svg><use href="#i-share"/></svg><span>分享</span></button>
+          <button type="button" class="reader-close" id="readerClose" aria-label="关闭阅读器"><svg><use href="#i-close"/></svg></button>
+        </div>
+      </div>
+      <div class="reader-progress"><span id="readerBar"></span></div>
+    </div>
+    <div class="reader-scroll" id="readerScroll">
+      <article class="reader-article" id="readerContent"></article>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon"><svg><use href="#i-check"/></svg></span>
+    <span id="toastText">已复制链接</span>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

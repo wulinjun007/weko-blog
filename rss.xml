@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Weko — 把好奇心做成作品</title>
+    <link>https://wulinjun007.github.io/weko-blog/</link>
+    <description>用 AI Agent、极简设计与独立开发，把零散灵感做成产品、工具与长文的个人知识库。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Thu, 18 Jun 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://wulinjun007.github.io/weko-blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Context Engineering：如何让长程 Agent 不再失忆</title>
+      <link>https://wulinjun007.github.io/weko-blog/#read/context-engineering</link>
+      <guid isPermaLink="false">weko-context-engineering</guid>
+      <pubDate>Thu, 18 Jun 2026 09:00:00 +0800</pubDate>
+      <category>Agent 工程</category>
+      <description>上下文不是越长越好。把 Agent 的「工作记忆」当作一套可设计的系统——从写入、压缩到检索，拆解长程任务里最关键的那些取舍。</description>
+    </item>
+    <item>
+      <title>Minimal Cobalt Editorial UI：摆脱 AI 模板味的设计规范</title>
+      <link>https://wulinjun007.github.io/weko-blog/#read/minimal-cobalt-ui</link>
+      <guid isPermaLink="false">weko-minimal-cobalt-ui</guid>
+      <pubDate>Tue, 09 Jun 2026 09:00:00 +0800</pubDate>
+      <category>原创博客</category>
+      <description>不用紫色渐变，也不堆发光卡片。用克莱因钴蓝、冷灰纸面和克制的字阶，构建一套能约束 AI 输出的 DESIGN.md。</description>
+    </item>
+    <item>
+      <title>One-Person AI Agent 实战工作流</title>
+      <link>https://wulinjun007.github.io/weko-blog/#read/agent-workflow</link>
+      <guid isPermaLink="false">weko-agent-workflow</guid>
+      <pubDate>Wed, 27 May 2026 09:00:00 +0800</pubDate>
+      <category>Agent 工程</category>
+      <description>从隔离工作区、Plan 先行，到浏览器验收与 release:check 门禁，把一个人的开发流程整理成可长期复用的闭环。</description>
+    </item>
+    <item>
+      <title>AI Agent 常用操作手册：从对话框到真正执行</title>
+      <link>https://wulinjun007.github.io/weko-blog/#read/ai-agent-handbook</link>
+      <guid isPermaLink="false">weko-ai-agent-handbook</guid>
+      <pubDate>Tue, 12 May 2026 09:00:00 +0800</pubDate>
+      <category>Agent 工程</category>
+      <description>会写提示词只是开始。真正的分水岭，在于你能否把目标、工具、权限与验收标准交给 Agent，并让它稳定地跑完全程。</description>
+    </item>
+    <item>
+      <title>Weko 个人博客与知识库：本地优先的内容系统</title>
+      <link>https://wulinjun007.github.io/weko-blog/#read/weko-blog</link>
+      <guid isPermaLink="false">weko-weko-blog</guid>
+      <pubDate>Tue, 28 Apr 2026 09:00:00 +0800</pubDate>
+      <category>原创博客</category>
+      <description>Next.js SSR、本地 Markdown 与自动回退的数据层：一套兼顾阅读体验、SEO / GEO 与长期可维护性的个人知识库架构。</description>
+    </item>
+    <item>
+      <title>内容增长与叙事节奏：好故事为什么让人停不下来</title>
+      <link>https://wulinjun007.github.io/weko-blog/#read/narrative-rhythm</link>
+      <guid isPermaLink="false">weko-narrative-rhythm</guid>
+      <pubDate>Sat, 11 Apr 2026 09:00:00 +0800</pubDate>
+      <category>产品增长</category>
+      <description>增长不是把声音放大，而是让信息以合适的节奏抵达。拆解悬念、兑现与留白，如何共同构成一篇内容的呼吸感。</description>
+    </item>
+    <item>
+      <title>Building Effective Agents：构建高效 Agent 的架构取舍</title>
+      <link>https://wulinjun007.github.io/weko-blog/#read/building-effective-agents</link>
+      <guid isPermaLink="false">weko-building-effective-agents</guid>
+      <pubDate>Thu, 26 Mar 2026 09:00:00 +0800</pubDate>
+      <category>AI 原理</category>
+      <description>从 Workflow 到 Autonomous Agent，最有效的系统往往不是最复杂的那个。用五种基础模式，建立清晰的心智模型与边界感。</description>
+    </item>
+    <item>
+      <title>大模型实战选型：别只看跑分，回到真实工作流</title>
+      <link>https://wulinjun007.github.io/weko-blog/#read/model-selection</link>
+      <guid isPermaLink="false">weko-model-selection</guid>
+      <pubDate>Sun, 08 Mar 2026 09:00:00 +0800</pubDate>
+      <category>模型与工具</category>
+      <description>按主 Agent 规划、多模态理解与中文批处理三个层面，记录一线真实体感：什么任务该交给哪个模型，预算该花在哪里。</description>
+    </item>
+    <item>
+      <title>大模型从预训练到推理：一份底层心智模型</title>
+      <link>https://wulinjun007.github.io/weko-blog/#read/pretrain-to-reasoning</link>
+      <guid isPermaLink="false">weko-pretrain-to-reasoning</guid>
+      <pubDate>Thu, 19 Feb 2026 09:00:00 +0800</pubDate>
+      <category>AI 原理</category>
+      <description>Token 预测、缩放定律、对齐与推理时计算——不堆公式，用一条主线把大模型的能力从何而来、边界又在何处讲清楚。</description>
+    </item>
+    <item>
+      <title>一人内容飞轮：把一次研究，变成四种资产</title>
+      <link>https://wulinjun007.github.io/weko-blog/#read/content-flywheel</link>
+      <guid isPermaLink="false">weko-content-flywheel</guid>
+      <pubDate>Thu, 12 Feb 2026 09:00:00 +0800</pubDate>
+      <category>产品增长</category>
+      <description>一次深度研究，不应该只产出一篇文章。把同一份输入拆成四种资产，让内容、产品与个人品牌彼此供能。</description>
+    </item>
+    <item>
+      <title>本地模型上手指南：把 AI 放回自己的电脑</title>
+      <link>https://wulinjun007.github.io/weko-blog/#read/local-models</link>
+      <guid isPermaLink="false">weko-local-models</guid>
+      <pubDate>Mon, 02 Feb 2026 09:00:00 +0800</pubDate>
+      <category>模型与工具</category>
+      <description>当隐私、延迟与成本都需要自己掌控，把模型请回本地电脑，会是一种怎样的工作体验？</description>
+    </item>
+    <item>
+      <title>geo-article-auditor：让文章对人好读，也对 AI 可寻</title>
+      <link>https://wulinjun007.github.io/weko-blog/#read/geo-article-auditor</link>
+      <guid isPermaLink="false">weko-geo-article-auditor</guid>
+      <pubDate>Sun, 18 Jan 2026 09:00:00 +0800</pubDate>
+      <category>原创博客</category>
+      <description>一个轻量命令行工具，自动体检 Markdown 文章的 frontmatter、标题层级与摘要长度，把 SEO / GEO 的基础工作变成提交前的一道检查。</description>
+    </item>
+  </channel>
+</rss>

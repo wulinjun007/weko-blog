@@ -1,0 +1,57 @@
+# WEKO — 把好奇心做成作品
+
+> 用 AI Agent、极简设计与独立开发，把零散灵感做成产品、工具与长文的个人知识库。作者：Weko，独立构建者与写作者。
+
+站点定位：高信噪比的个人数字花园，覆盖 Agent 工程、AI 原理、原创设计拆解、产品增长与模型工具实测。所有内容均来自真实实践。
+
+## 核心页面
+
+- [首页](https://wulinjun007.github.io/weko-blog/)：个人介绍、工作方法、精选作品、工具系统、专栏文章与订阅入口。
+- [工作方法](https://wulinjun007.github.io/weko-blog/#method)：调研 → 定位 → 原型 → 沉淀的四步循环。
+- [精选作品](https://wulinjun007.github.io/weko-blog/#work)：Weko 知识库系统、Minimal Cobalt 设计规范、One-Person AI Agent 工作流。
+- [工具系统](https://wulinjun007.github.io/weko-blog/#tools)：weko.blog、geo-article-auditor、Minimal Cobalt UI、AI Workflow Kit 等 6 件自研工具。
+- [专栏文章](https://wulinjun007.github.io/weko-blog/#journal)：全部原创长文与海外精读。
+- [关于与订阅](https://wulinjun007.github.io/weko-blog/#about)：联系作者、订阅每周信号、RSS 与 AI 索引。
+
+## 专栏文章
+
+- [Context Engineering：如何让长程 Agent 不再失忆](https://wulinjun007.github.io/weko-blog/#read/context-engineering) — Agent 工程 · 海外精读 · 2026-06-18 · 12 分钟阅读。上下文不是越长越好。把 Agent 的「工作记忆」当作一套可设计的系统——从写入、压缩到检索，拆解长程任务里最关键的那些取舍。
+- [Minimal Cobalt Editorial UI：摆脱 AI 模板味的设计规范](https://wulinjun007.github.io/weko-blog/#read/minimal-cobalt-ui) — 原创博客 · 设计拆解 · 2026-06-09 · 9 分钟阅读。不用紫色渐变，也不堆发光卡片。用克莱因钴蓝、冷灰纸面和克制的字阶，构建一套能约束 AI 输出的 DESIGN.md。
+- [One-Person AI Agent 实战工作流](https://wulinjun007.github.io/weko-blog/#read/agent-workflow) — Agent 工程 · 工作流 · 2026-05-27 · 11 分钟阅读。从隔离工作区、Plan 先行，到浏览器验收与 release:check 门禁，把一个人的开发流程整理成可长期复用的闭环。
+- [AI Agent 常用操作手册：从对话框到真正执行](https://wulinjun007.github.io/weko-blog/#read/ai-agent-handbook) — Agent 工程 · 操作手册 · 2026-05-12 · 10 分钟阅读。会写提示词只是开始。真正的分水岭，在于你能否把目标、工具、权限与验收标准交给 Agent，并让它稳定地跑完全程。
+- [Weko 个人博客与知识库：本地优先的内容系统](https://wulinjun007.github.io/weko-blog/#read/weko-blog) — 原创博客 · 项目拆解 · 2026-04-28 · 8 分钟阅读。Next.js SSR、本地 Markdown 与自动回退的数据层：一套兼顾阅读体验、SEO / GEO 与长期可维护性的个人知识库架构。
+- [内容增长与叙事节奏：好故事为什么让人停不下来](https://wulinjun007.github.io/weko-blog/#read/narrative-rhythm) — 产品增长 · 内容策略 · 2026-04-11 · 8 分钟阅读。增长不是把声音放大，而是让信息以合适的节奏抵达。拆解悬念、兑现与留白，如何共同构成一篇内容的呼吸感。
+- [Building Effective Agents：构建高效 Agent 的架构取舍](https://wulinjun007.github.io/weko-blog/#read/building-effective-agents) — AI 原理 · 海外精读 · 2026-03-26 · 13 分钟阅读。从 Workflow 到 Autonomous Agent，最有效的系统往往不是最复杂的那个。用五种基础模式，建立清晰的心智模型与边界感。
+- [大模型实战选型：别只看跑分，回到真实工作流](https://wulinjun007.github.io/weko-blog/#read/model-selection) — 模型与工具 · 实测笔记 · 2026-03-08 · 9 分钟阅读。按主 Agent 规划、多模态理解与中文批处理三个层面，记录一线真实体感：什么任务该交给哪个模型，预算该花在哪里。
+- [大模型从预训练到推理：一份底层心智模型](https://wulinjun007.github.io/weko-blog/#read/pretrain-to-reasoning) — AI 原理 · 基础 · 2026-02-19 · 14 分钟阅读。Token 预测、缩放定律、对齐与推理时计算——不堆公式，用一条主线把大模型的能力从何而来、边界又在何处讲清楚。
+- [一人内容飞轮：把一次研究，变成四种资产](https://wulinjun007.github.io/weko-blog/#read/content-flywheel) — 产品增长 · 方法论 · 2026-02-12 · 7 分钟阅读。一次深度研究，不应该只产出一篇文章。把同一份输入拆成四种资产，让内容、产品与个人品牌彼此供能。
+- [本地模型上手指南：把 AI 放回自己的电脑](https://wulinjun007.github.io/weko-blog/#read/local-models) — 模型与工具 · 工具指南 · 2026-02-02 · 8 分钟阅读。当隐私、延迟与成本都需要自己掌控，把模型请回本地电脑，会是一种怎样的工作体验？
+- [geo-article-auditor：让文章对人好读，也对 AI 可寻](https://wulinjun007.github.io/weko-blog/#read/geo-article-auditor) — 原创博客 · 工具 · 2026-01-18 · 7 分钟阅读。一个轻量命令行工具，自动体检 Markdown 文章的 frontmatter、标题层级与摘要长度，把 SEO / GEO 的基础工作变成提交前的一道检查。
+
+## 精选作品
+
+- **Weko 个人博客与知识库系统**：Next.js App Router + 本地 Markdown + SQLite 自动回退，SSR 直出语义 HTML，自动生成 sitemap.xml、llms.txt 与 rss.xml。
+- **Minimal Cobalt Editorial UI**：以克莱因钴蓝 #2444E5 与冷灰纸面 #F5F4F0 建立的出版级设计规范，沉淀为仓库级 DESIGN.md。
+- **One-Person AI Agent 实战工作流**：隔离工作区、Plan 先行、浏览器验收与 release:check 发布门禁。
+
+## 工具与系统
+
+- **weko.blog 独立站**：Next.js SSR + 本地 Markdown 知识库，自动同步 Sitemap、RSS 与 llms.txt。（延伸阅读：[weko-blog](https://wulinjun007.github.io/weko-blog/#read/weko-blog)）
+- **geo-article-auditor**：一键体检 Markdown 文章的 frontmatter、标题层级与摘要长度。（延伸阅读：[geo-article-auditor](https://wulinjun007.github.io/weko-blog/#read/geo-article-auditor)）
+- **Minimal Cobalt UI**：克制、少边框嵌套的出版级设计系统规范。（延伸阅读：[minimal-cobalt-ui](https://wulinjun007.github.io/weko-blog/#read/minimal-cobalt-ui)）
+- **AI Workflow Kit**：内容检查、TypeScript 校验、隐私回归测试与生产构建整合为一条门禁命令。（延伸阅读：[agent-workflow](https://wulinjun007.github.io/weko-blog/#read/agent-workflow)）
+- **大模型实战选型**：按 Agent 规划、多模态理解与中文批处理分层记录真实体感。（延伸阅读：[model-selection](https://wulinjun007.github.io/weko-blog/#read/model-selection)）
+- **海外工程精选收录**：AI 原理、Agent 工程与产品增长的高密度海外长文精读。（延伸阅读：[building-effective-agents](https://wulinjun007.github.io/weko-blog/#read/building-effective-agents)）
+
+## 订阅与索引
+
+- [RSS 订阅源](https://wulinjun007.github.io/weko-blog/rss.xml)
+- [Sitemap](https://wulinjun007.github.io/weko-blog/sitemap.xml)
+- [llms.txt](https://wulinjun007.github.io/weko-blog/llms.txt)
+- [robots.txt](https://wulinjun007.github.io/weko-blog/robots.txt)
+
+## 联系
+
+- GitHub：https://github.com/wulinjun007
+- 源码仓库：https://github.com/wulinjun007/weko-blog
+- 邮箱：hello@weko.blog
